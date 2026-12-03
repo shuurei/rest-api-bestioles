@@ -2,7 +2,8 @@ spring:
   application:
     name: bestioles
 
-management:
-  endpoints:
-    web:
-      base-path: "/"
+bestioles:
+  shelter:
+    name: Shelter
+    max-capacity: 10
+    contact-email: contact@refuge-bestiole.fr

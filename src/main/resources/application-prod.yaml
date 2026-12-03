@@ -1,0 +1,3 @@
+bestioles:
+  shelter:
+    contact-email: ${BESTIOLES_CONTACT_EMAIL}
