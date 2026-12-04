@@ -1,9 +1,18 @@
 spring:
-  application:
-    name: bestioles
+    application:
+        name: bestioles
+    jpa:
+        hibernate:
+          ddl-auto: validate
+        open-in-view: false
+        show-sql: true
+    docker:
+        compose:
+            skip:
+                in-tests: false
 
 bestioles:
-  shelter:
-    name: Shelter
-    max-capacity: 10
-    contact-email: contact@refuge-bestiole.fr
+    shelter:
+        name: Shelter
+        max-capacity: 10
+        contact-email: contact@refuge-bestiole.fr
