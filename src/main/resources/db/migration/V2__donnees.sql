@@ -18,7 +18,7 @@ INSERT INTO person (id, first_name, last_name, age, username, password, is_activ
 (3, 'Karim', 'Benali',   35, 'kbenali',   '{noop}a-remplacer', TRUE),
 (4, 'Sofia', 'Rossi',    27, 'srossi',    '{noop}a-remplacer', TRUE);
 
-INSERT INTO person_animals (person_id, animals_id) VALUES
+INSERT INTO adoption (person_id, animals_id) VALUES
 (2, 1), (2, 2),
 (3, 2), (3, 4),
 (4, 5), (4, 6), (4, 7);

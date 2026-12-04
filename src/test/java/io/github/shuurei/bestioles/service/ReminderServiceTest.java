@@ -2,12 +2,14 @@ package io.github.shuurei.bestioles.service;
 
 import io.github.shuurei.bestioles.core.notifier.Notifier;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@ActiveProfiles("test")
 class ReminderServiceTest {
     private record SentMessage(
             String recipient,

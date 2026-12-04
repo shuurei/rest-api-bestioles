@@ -1,15 +1,13 @@
 spring:
     application:
         name: bestioles
+    flyway:
+        table: migration
     jpa:
         hibernate:
           ddl-auto: validate
         open-in-view: false
         show-sql: true
-    docker:
-        compose:
-            skip:
-                in-tests: false
 
 bestioles:
     shelter:

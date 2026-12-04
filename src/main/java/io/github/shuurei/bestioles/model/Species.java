@@ -3,6 +3,7 @@ package io.github.shuurei.bestioles.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "species")
 public class Species {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,5 +15,8 @@ public class Species {
     @Column(nullable = false, length = 200)
     private String latinName;
 
-    protected Species() {}
+    @Override
+    public String toString() {
+        return "Species[" + id + ", " + commonName + "]";
+    }
 }

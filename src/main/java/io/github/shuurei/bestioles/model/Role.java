@@ -3,6 +3,7 @@ package io.github.shuurei.bestioles.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "role")
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -11,5 +12,8 @@ public class Role {
     @Column(nullable = false, length = 50, unique = true)
     private String label;
 
-    protected Role() {}
+    @Override
+    public String toString() {
+        return "Role[" + id + ", " + label + "]";
+    }
 }

@@ -1,5 +1,6 @@
-package io.github.shuurei.bestioles.config;
+package io.github.shuurei.bestioles.runner;
 
+import io.github.shuurei.bestioles.config.ShelterProperties;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;

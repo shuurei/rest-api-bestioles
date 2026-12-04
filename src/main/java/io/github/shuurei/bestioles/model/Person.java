@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Table(name = "person")
 public class Person {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,11 +31,22 @@ public class Person {
 
     @ManyToMany
     @JoinTable(
-        name = "person_animals",
+        name = "adoption",
         joinColumns = @JoinColumn(name = "person_id"),
-        inverseJoinColumns = @JoinColumn(name = "animals_id")
+        inverseJoinColumns = @JoinColumn(name = "animal_id")
     )
     private Set<Animal> animals = new HashSet<>();
 
-    protected Person() {}
+    @ManyToMany
+    @JoinTable(
+        name = "permission",
+        joinColumns = @JoinColumn(name = "person_id"),
+        inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<Role> roles = new HashSet<>();
+
+    @Override
+    public String toString() {
+        return "Person[" + id + ", " + firstName + " " + lastName + "]";
+    }
 }

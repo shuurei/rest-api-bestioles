@@ -2,6 +2,7 @@ package io.github.shuurei.bestioles.service;
 
 import io.github.shuurei.bestioles.core.notifier.Notifier;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -12,6 +13,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@ActiveProfiles("test")
 public class AdoptionServiceTest {
     @Test
     void shouldReturnAdoptionDateAndConfirmation() {

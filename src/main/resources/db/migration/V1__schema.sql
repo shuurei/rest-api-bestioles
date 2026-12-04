@@ -31,7 +31,7 @@ CREATE TABLE role (
     CONSTRAINT uk_role_label UNIQUE (label)
 );
 
-CREATE TABLE person_animals (
+CREATE TABLE adoption (
     person_id  INTEGER NOT NULL,
     animals_id INTEGER NOT NULL,
     PRIMARY KEY (person_id, animals_id),
@@ -39,7 +39,7 @@ CREATE TABLE person_animals (
     CONSTRAINT fk_person_animals_animal FOREIGN KEY (animals_id) REFERENCES animal (id)
 );
 
-CREATE TABLE person_role (
+CREATE TABLE permission (
     person_id INTEGER NOT NULL,
     role_id   INTEGER NOT NULL,
     PRIMARY KEY (person_id, role_id),
