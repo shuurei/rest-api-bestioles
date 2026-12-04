@@ -15,6 +15,10 @@ public class Species {
     @Column(nullable = false, length = 200)
     private String latinName;
 
+    public String getCommonName() {
+        return commonName;
+    }
+
     @Override
     public String toString() {
         return "Species[" + id + ", " + commonName + "]";

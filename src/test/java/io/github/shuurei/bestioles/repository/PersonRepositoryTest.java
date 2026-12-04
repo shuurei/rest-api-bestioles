@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import static org.assertj.core.api.Assertions.tuple;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,10 +12,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles("test")
 class PersonRepositoryTest {
     private final PersonRepository repo;
+    private final AnimalRepository animalRepo;
 
     @Autowired
-    public PersonRepositoryTest(PersonRepository repo) {
+    public PersonRepositoryTest(PersonRepository repo, AnimalRepository animalRepo) {
         this.repo = repo;
+        this.animalRepo = animalRepo;
+    }
+
+    @Test
+    void shouldFindBothOwnersOfMia() {
+        var mia = animalRepo.findById(2).orElseThrow();
+
+        assertThat(repo.findOwnersOf(mia))
+            .extracting("username")
+            .containsExactlyInAnyOrder("lmartin", "kbenali");
+    }
+
+    @Test
+    void shouldFindNoOwnerForCaramel() {
+        var caramel = animalRepo.findById(3).orElseThrow();
+
+        assertThat(repo.findOwnersOf(caramel)).isEmpty();
     }
 
     @Test
@@ -34,8 +53,13 @@ class PersonRepositoryTest {
     @Test
     void shouldFindActivePeople() {
         assertThat(repo.findByIsActiveTrue())
-            .extracting("username")
-            .containsExactlyInAnyOrder("hlamarque", "lmartin", "kbenali", "srossi");
+            .extracting(FullName::getFirstName, FullName::getLastName)
+            .containsExactlyInAnyOrder(
+                tuple("Henri", "Lamarque"),
+                tuple("Lea", "Martin"),
+                tuple("Karim", "Benali"),
+                tuple("Sofia", "Rossi")
+            );
     }
 
     @Test

@@ -33,10 +33,10 @@ CREATE TABLE role (
 
 CREATE TABLE adoption (
     person_id  INTEGER NOT NULL,
-    animals_id INTEGER NOT NULL,
-    PRIMARY KEY (person_id, animals_id),
+    animal_id INTEGER NOT NULL,
+    PRIMARY KEY (person_id, animal_id),
     CONSTRAINT fk_person_animals_person FOREIGN KEY (person_id) REFERENCES person (id),
-    CONSTRAINT fk_person_animals_animal FOREIGN KEY (animals_id) REFERENCES animal (id)
+    CONSTRAINT fk_person_animals_animal FOREIGN KEY (animal_id) REFERENCES animal (id)
 );
 
 CREATE TABLE permission (

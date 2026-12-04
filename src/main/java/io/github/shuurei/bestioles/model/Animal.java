@@ -26,10 +26,16 @@ public class Animal {
     @JoinColumn(name = "species_id", nullable = false)
     private Species species;
 
+    public String getName() {
+        return name;
+    }
+
+    public Species getSpecies() {
+        return species;
+    }
+
     @Override
     public String toString() {
         return "Animal[" + id + ", " + name + "]";
     }
-
-    protected Animal() {}
 }

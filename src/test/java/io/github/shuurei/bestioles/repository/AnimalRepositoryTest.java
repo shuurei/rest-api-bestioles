@@ -55,6 +55,41 @@ class AnimalRepositoryTest {
     }
 
     @Test
+    void shouldFindMaleDogsWithKnownColorUsingDerivedQuery() {
+        assertThat(animalRepo.findBySexAndSpeciesCommonNameAndColorIsNotNull(Sex.M, "Chien"))
+            .extracting("name")
+            .containsExactly("Rex");
+    }
+
+    @Test
+    void shouldFindMaleDogsWithKnownColorUsingJpql() {
+        assertThat(animalRepo.findWithKnownColorBySexAndSpecies(Sex.M, "Chien"))
+            .extracting("name")
+            .containsExactly("Rex");
+    }
+
+    @Test
+    void shouldFindAnimalsWithoutOwner() {
+        assertThat(animalRepo.findWithoutOwner())
+            .extracting("name")
+            .containsExactly("Caramel");
+    }
+
+    @Test
+    void shouldReturnTrueForAnimalWithOwners() {
+        var mia = animalRepo.findById(2).orElseThrow();
+
+        assertThat(animalRepo.hasOwner(mia)).isTrue();
+    }
+
+    @Test
+    void shouldReturnFalseForAnimalWithoutOwner() {
+        var caramel = animalRepo.findById(3).orElseThrow();
+
+        assertThat(animalRepo.hasOwner(caramel)).isFalse();
+    }
+
+    @Test
     void shouldFindAnimalsByNamePrefixUsingNativeSql() {
         assertThat(animalRepo.findByNamePrefixNative("Ca"))
             .extracting("name")
