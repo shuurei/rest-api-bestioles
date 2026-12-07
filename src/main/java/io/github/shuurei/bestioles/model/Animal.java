@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "animal")
 public class Animal {
@@ -21,6 +23,9 @@ public class Animal {
 
     @Column(length = 50)
     private String color;
+
+    @Column()
+    private LocalDate vaccine;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "species_id", nullable = false)

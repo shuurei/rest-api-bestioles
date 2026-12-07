@@ -9,8 +9,8 @@ INSERT INTO animal (id, name, sex, color, species_id) VALUES
 (3, 'Caramel', 'M', 'Ginger',  3),
 (4, 'Nala',    'F', 'Tigré', 1),
 (5, 'Oscar',   'M', NULL,    2),
-(6, 'Pomme',   'F', 'Tabby',  3),
-(7, 'Tigrou',  'M', 'Gray', 1);
+(6, 'Pomme',   'F', 'Gray',  3),
+(7, 'Tigrou',  'M', 'Tabby', 1);
 
 INSERT INTO person (id, first_name, last_name, age, username, password, is_active) VALUES
 (1, 'Henri', 'Lamarque', 41, 'hlamarque', 'hlamarque', TRUE),
