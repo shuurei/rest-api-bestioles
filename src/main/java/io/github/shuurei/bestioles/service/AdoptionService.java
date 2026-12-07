@@ -18,11 +18,11 @@ public class AdoptionService {
         this.clock = clock;
     }
 
-    public LocalDate adopter(String animal, String email) {
+    public LocalDate adopt(String animal, String email) {
         LocalDate date = LocalDate.now(clock);
-        String dateFormat = date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        String formattedDate = date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
-        notifier.send(email, String.format("Adoption de %s confirmée le %s", animal, dateFormat));
+        notifier.send(email, String.format("Adoption of %s confirmed on %s", animal, formattedDate));
 
         return date;
     }

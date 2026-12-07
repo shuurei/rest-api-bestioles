@@ -20,31 +20,31 @@ class SpeciesRepositoryTest {
 
     @Test
     void shouldFindFirstSpeciesByCommonName() {
-        Species species = repo.findFirstByCommonName("Chat").orElseThrow();
+        Species species = repo.findFirstByCommonName("Cat").orElseThrow();
 
         assertThat(species)
             .extracting("commonName", "latinName")
-            .containsExactly("Chat", "Felis silvestris catus");
+            .containsExactly("Cat", "Felis silvestris catus");
     }
 
     @Test
     void shouldFindSpeciesByLatinNameIgnoringCase() {
         assertThat(repo.findByLatinNameContainingIgnoreCase("LUPUS"))
             .extracting("commonName")
-            .containsExactly("Chien");
+            .containsExactly("Dog");
     }
 
     @Test
     void shouldSortSpeciesByCommonName() {
         assertThat(repo.findAllOrderedByCommonName())
             .extracting("commonName")
-            .containsExactly("Chat", "Chien", "Lapin");
+            .containsExactly("Cat", "Dog", "Rabbit");
     }
 
     @Test
     void shouldFindSpeciesByCommonNamePattern() {
         assertThat(repo.findByCommonNamePattern("C%"))
             .extracting("commonName")
-            .containsExactlyInAnyOrder("Chat", "Chien");
+            .containsExactly("Cat");
     }
 }

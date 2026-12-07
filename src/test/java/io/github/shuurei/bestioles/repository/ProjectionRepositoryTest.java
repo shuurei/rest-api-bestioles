@@ -28,9 +28,9 @@ class ProjectionRepositoryTest {
         counts.forEach(System.out::println);
 
         assertThat(counts).containsExactly(
-            new AnimalCountBySpecies("Chat", 3L),
-            new AnimalCountBySpecies("Chien", 2L),
-            new AnimalCountBySpecies("Lapin", 2L)
+            new AnimalCountBySpecies("Cat", 3L),
+            new AnimalCountBySpecies("Dog", 2L),
+            new AnimalCountBySpecies("Rabbit", 2L)
         );
     }
 
@@ -38,7 +38,7 @@ class ProjectionRepositoryTest {
     void shouldFailToReadLazySpeciesOutsidePersistenceContext() {
         System.out.println("Step 10 - Rabbits without EntityGraph");
 
-        var rabbits = animalRepo.findBySpeciesCommonName("Lapin");
+        var rabbits = animalRepo.findBySpeciesCommonName("Rabbit");
         assertThat(rabbits)
             .extracting("name")
             .containsExactlyInAnyOrder("Caramel", "Pomme");
@@ -62,7 +62,7 @@ class ProjectionRepositoryTest {
         assertThat(males)
             .extracting(animal -> animal.getName() + ":" + animal.getSpecies().getCommonName())
             .containsExactlyInAnyOrder(
-                "Rex:Chien", "Caramel:Lapin", "Oscar:Chien", "Tigrou:Chat"
+                "Rex:Dog", "Caramel:Rabbit", "Oscar:Dog", "Tigrou:Cat"
             );
     }
 }

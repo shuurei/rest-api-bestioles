@@ -13,6 +13,6 @@ public class ReminderService {
     }
 
     public void remindVaccination(String phoneNumber, String animal) {
-        notifier.send(phoneNumber, String.format("Reminding : vaccination of %s to planifing", animal));
+        notifier.send(phoneNumber, String.format("Reminder: schedule vaccination for %s", animal));
     }
 }

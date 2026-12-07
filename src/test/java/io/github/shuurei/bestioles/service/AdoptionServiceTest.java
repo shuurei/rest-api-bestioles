@@ -28,9 +28,9 @@ public class AdoptionServiceTest {
 
         AdoptionService service = new AdoptionService(notifier, clock);
 
-        LocalDate date = service.adopter("Erelya", "0x27@github.com");
+        LocalDate date = service.adopt("Erelya", "0x27@github.com");
 
         assertEquals(LocalDate.of(2027, 1, 1), date);
-        assertEquals(List.of("0x27@github.com | Adoption de Erelya confirmée le 01/01/2027"), messages);
+        assertEquals(List.of("0x27@github.com | Adoption of Erelya confirmed on 01/01/2027"), messages);
     }
 }

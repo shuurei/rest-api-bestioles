@@ -69,7 +69,7 @@ class PaginationRepositoryTest {
     void shouldReadFirstCatSliceWithNextSliceAvailable() {
         System.out.println("Step 4 - Cats, slice 0, size 2");
 
-        var slice = animalRepo.findBySpeciesCommonName("Chat", PageRequest.of(0, 2, Sort.by("name")));
+        var slice = animalRepo.findBySpeciesCommonName("Cat", PageRequest.of(0, 2, Sort.by("name")));
 
         assertThat(slice.getContent())
                 .extracting("name")

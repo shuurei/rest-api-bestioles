@@ -28,7 +28,7 @@ class ReminderServiceTest {
         assertEquals(
                 List.of(new SentMessage(
                         "0710203040",
-                        "Reminding : vaccination of Erelya to planifing"
+                        "Reminder: schedule vaccination for Erelya"
                 )),
                 messages
         );

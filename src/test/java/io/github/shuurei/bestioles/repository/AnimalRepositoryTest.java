@@ -28,7 +28,7 @@ class AnimalRepositoryTest {
 
     @Test
     void shouldFindAnimalsBySpeciesEntity() {
-        Species cat = speciesRepo.findFirstByCommonName("Chat").orElseThrow();
+        Species cat = speciesRepo.findFirstByCommonName("Cat").orElseThrow();
 
         assertThat(animalRepo.findBySpecies(cat))
             .extracting("name")
@@ -37,14 +37,14 @@ class AnimalRepositoryTest {
 
     @Test
     void shouldFindAnimalsBySpeciesCommonName() {
-        assertThat(animalRepo.findBySpeciesCommonName("Lapin"))
+        assertThat(animalRepo.findBySpeciesCommonName("Rabbit"))
             .extracting("name")
             .containsExactlyInAnyOrder("Caramel", "Pomme");
     }
 
     @Test
     void shouldFindAnimalsByColors() {
-        assertThat(animalRepo.findByColorIn(List.of("Roux", "Gris")))
+        assertThat(animalRepo.findByColorIn(List.of("Ginger", "Gray")))
             .extracting("name")
             .containsExactlyInAnyOrder("Caramel", "Pomme");
     }
@@ -56,14 +56,14 @@ class AnimalRepositoryTest {
 
     @Test
     void shouldFindMaleDogsWithKnownColorUsingDerivedQuery() {
-        assertThat(animalRepo.findBySexAndSpeciesCommonNameAndColorIsNotNull(Sex.M, "Chien"))
+        assertThat(animalRepo.findBySexAndSpeciesCommonNameAndColorIsNotNull(Sex.M, "Dog"))
             .extracting("name")
             .containsExactly("Rex");
     }
 
     @Test
     void shouldFindMaleDogsWithKnownColorUsingJpql() {
-        assertThat(animalRepo.findWithKnownColorBySexAndSpecies(Sex.M, "Chien"))
+        assertThat(animalRepo.findWithKnownColorBySexAndSpecies(Sex.M, "Dog"))
             .extracting("name")
             .containsExactly("Rex");
     }
