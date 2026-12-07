@@ -12,6 +12,13 @@ public class Role {
     @Column(nullable = false, length = 50, unique = true)
     private String label;
 
+    protected Role() {
+    }
+
+    public Role(String label) {
+        this.label = label;
+    }
+
     @Override
     public String toString() {
         return "Role[" + id + ", " + label + "]";
