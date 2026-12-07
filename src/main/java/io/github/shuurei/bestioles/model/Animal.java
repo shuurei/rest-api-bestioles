@@ -39,6 +39,14 @@ public class Animal {
         return species;
     }
 
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
     @Override
     public String toString() {
         return "Animal[" + id + ", " + name + "]";

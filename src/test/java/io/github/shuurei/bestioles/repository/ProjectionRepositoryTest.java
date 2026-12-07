@@ -1,11 +1,14 @@
 package io.github.shuurei.bestioles.repository;
 
+import io.github.shuurei.bestioles.model.Animal;
 import io.github.shuurei.bestioles.model.Sex;
 import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -24,7 +27,7 @@ class ProjectionRepositoryTest {
     void shouldCountAnimalsBySpeciesWithStableTieOrder() {
         System.out.println("Steps 8-9 - Animal count by species, sorted by count then species");
 
-        var counts = animalRepo.countAnimalsBySpecies();
+        List<AnimalCountBySpecies> counts = animalRepo.countAnimalsBySpecies();
         counts.forEach(System.out::println);
 
         assertThat(counts).containsExactly(
@@ -38,7 +41,7 @@ class ProjectionRepositoryTest {
     void shouldFailToReadLazySpeciesOutsidePersistenceContext() {
         System.out.println("Step 10 - Rabbits without EntityGraph");
 
-        var rabbits = animalRepo.findBySpeciesCommonName("Rabbit");
+        List<Animal> rabbits = animalRepo.findBySpeciesCommonName("Rabbit");
         assertThat(rabbits)
             .extracting("name")
             .containsExactlyInAnyOrder("Caramel", "Pomme");
@@ -56,7 +59,7 @@ class ProjectionRepositoryTest {
     void shouldReadMaleAnimalsWithTheirSpecies() {
         System.out.println("Step 11 - Male animals with EntityGraph");
 
-        var males = animalRepo.findBySex(Sex.M);
+        List<Animal> males = animalRepo.findBySex(Sex.M);
         males.forEach(animal -> System.out.println(animal.getName() + ": " + animal.getSpecies().getCommonName()));
 
         assertThat(males)

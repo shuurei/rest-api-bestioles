@@ -1,33 +1,45 @@
 package io.github.shuurei.bestioles.service;
 
+import io.github.shuurei.bestioles.repository.AnimalRepository;
 import io.github.shuurei.bestioles.repository.RoleRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 public class TransactionExperimentsService {
-    private final RoleRepository roles;
+    private final RoleRepository roleRepo;
+    private final AnimalRepository animalRepo;
 
-    public TransactionExperimentsService(RoleRepository roles) {
-        this.roles = roles;
+    public TransactionExperimentsService(
+            RoleRepository roleRepo,
+            AnimalRepository animalRepo
+    ) {
+        this.roleRepo = roleRepo;
+        this.animalRepo = animalRepo;
     }
 
     @Transactional
     public void deleteEmployeeThenThrowCheckedException() throws Exception {
-        roles.deleteByLabel("ROLE_EMPLOYEE");
+        roleRepo.deleteByLabel("ROLE_EMPLOYE");
         throw new Exception("Validation failed");
     }
 
     @Transactional
     public void deleteUserThenThrowRuntimeException() {
-        roles.deleteByLabel("ROLE_USER");
+        roleRepo.deleteByLabel("ROLE_USER");
         throw new IllegalStateException("Validation failed");
     }
 
+    @Transactional
     public void cleanUp() {
         deleteAdmin();
     }
 
     @Transactional
     public void deleteAdmin() {
-        roles.deleteByLabel("ROLE_ADMIN");
+        roleRepo.deleteByLabel("ROLE_ADMIN");
+    }
+
+    @Transactional
+    public int recolorTabbyAnimals() {
+        return animalRepo.recolor("Tabby", "Striped");
     }
 }

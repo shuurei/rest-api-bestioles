@@ -29,6 +29,26 @@ public class Person {
     @Column(nullable = false)
     private boolean isActive;
 
+    public Set<Animal> getAnimals() {
+        return animals;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        this.isActive = active;
+    }
+
     @ManyToMany
     @JoinTable(
         name = "adoption",

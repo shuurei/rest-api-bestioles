@@ -1,5 +1,6 @@
 package io.github.shuurei.bestioles.repository;
 
+import io.github.shuurei.bestioles.model.Animal;
 import io.github.shuurei.bestioles.model.Sex;
 import io.github.shuurei.bestioles.model.Species;
 import org.junit.jupiter.api.Test;
@@ -77,14 +78,14 @@ class AnimalRepositoryTest {
 
     @Test
     void shouldReturnTrueForAnimalWithOwners() {
-        var mia = animalRepo.findById(2).orElseThrow();
+        Animal mia = animalRepo.findById(2).orElseThrow();
 
         assertThat(animalRepo.hasOwner(mia)).isTrue();
     }
 
     @Test
     void shouldReturnFalseForAnimalWithoutOwner() {
-        var caramel = animalRepo.findById(3).orElseThrow();
+        Animal caramel = animalRepo.findById(3).orElseThrow();
 
         assertThat(animalRepo.hasOwner(caramel)).isFalse();
     }

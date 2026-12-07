@@ -1,5 +1,6 @@
 package io.github.shuurei.bestioles.repository;
 
+import io.github.shuurei.bestioles.model.Animal;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,7 +23,7 @@ class PersonRepositoryTest {
 
     @Test
     void shouldFindBothOwnersOfMia() {
-        var mia = animalRepo.findById(2).orElseThrow();
+        Animal mia = animalRepo.findById(2).orElseThrow();
 
         assertThat(repo.findOwnersOf(mia))
             .extracting("username")
@@ -31,7 +32,7 @@ class PersonRepositoryTest {
 
     @Test
     void shouldFindNoOwnerForCaramel() {
-        var caramel = animalRepo.findById(3).orElseThrow();
+        Animal caramel = animalRepo.findById(3).orElseThrow();
 
         assertThat(repo.findOwnersOf(caramel)).isEmpty();
     }

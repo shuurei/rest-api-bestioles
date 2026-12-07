@@ -1,6 +1,8 @@
 package io.github.shuurei.bestioles.service;
 
+import io.github.shuurei.bestioles.model.Animal;
 import io.github.shuurei.bestioles.model.Role;
+import io.github.shuurei.bestioles.repository.AnimalRepository;
 import io.github.shuurei.bestioles.repository.RoleRepository;
 import jakarta.persistence.TransactionRequiredException;
 import org.junit.jupiter.api.AfterEach;
@@ -22,10 +24,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class TransactionExperimentsServiceTest {
     private final RoleRepository roleRepo;
     private final TransactionExperimentsService experiments;
+    private final AnimalRepository animalRepo;
 
     private List<String> originalRoleLabels;
     private static final List<String> ROLE_LABELS = List.of(
-            "ROLE_EMPLOYEE",
+            "ROLE_EMPLOYE",
             "ROLE_USER",
             "ROLE_ADMIN"
     );
@@ -33,9 +36,11 @@ class TransactionExperimentsServiceTest {
     @Autowired
     public TransactionExperimentsServiceTest(
             RoleRepository roleRepo,
+            AnimalRepository animalRepo,
             TransactionExperimentsService experiments
     ) {
         this.roleRepo = roleRepo;
+        this.animalRepo = animalRepo;
         this.experiments = experiments;
     }
 
@@ -90,7 +95,7 @@ class TransactionExperimentsServiceTest {
                 .hasMessage("Validation failed");
 
         assertThat(roleRepo.count()).isEqualTo(initialCount - 1);
-        assertThat(roleRepo.findByLabel("ROLE_EMPLOYEE")).isEmpty();
+        assertThat(roleRepo.findByLabel("ROLE_EMPLOYE")).isEmpty();
     }
 
     @Test
@@ -106,12 +111,38 @@ class TransactionExperimentsServiceTest {
     }
 
     @Test
-    void shouldRejectSelfInvocationWithoutOuterTransaction() {
+    void shouldDeleteAdminWithOuterTransaction() {
         long initialCount = roleRepo.count();
 
-        assertThatThrownBy(experiments::cleanUp)
-                .hasRootCauseInstanceOf(TransactionRequiredException.class);
+        experiments.cleanUp();
 
-        assertThat(roleRepo.count()).isEqualTo(initialCount);
+        assertThat(roleRepo.count()).isEqualTo(initialCount - 1);
+        assertThat(roleRepo.findByLabel("ROLE_ADMIN")).isEmpty();
+    }
+
+    @Test
+    void shouldCommitBulkUpdate() {
+        List<Animal> tabbyAnimals = List.of(
+            animalRepo.findById(4).orElseThrow(),
+            animalRepo.findById(7).orElseThrow()
+        );
+
+        String originalNalaColor = tabbyAnimals.get(0).getColor();
+        String originalTigrouColor = tabbyAnimals.get(1).getColor();
+
+        try {
+            tabbyAnimals.forEach(animal -> animal.setColor("Tabby"));
+            animalRepo.saveAll(tabbyAnimals);
+
+            assertThat(experiments.recolorTabbyAnimals()).isEqualTo(2);
+            assertThat(animalRepo.findByColorIn(List.of("Striped")))
+                .extracting("name")
+                .containsExactlyInAnyOrder("Nala", "Tigrou");
+        } finally {
+            tabbyAnimals.get(0).setColor(originalNalaColor);
+            tabbyAnimals.get(1).setColor(originalTigrouColor);
+
+            animalRepo.saveAll(tabbyAnimals);
+        }
     }
 }
