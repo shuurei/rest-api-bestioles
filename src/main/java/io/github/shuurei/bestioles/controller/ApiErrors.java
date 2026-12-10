@@ -49,10 +49,13 @@ public class ApiErrors extends ResponseEntityExceptionHandler {
         Map<String, String> errors = new TreeMap<>();
 
         exception.getBindingResult().getFieldErrors().stream()
-            .sorted(java.util.Comparator.comparing(org.springframework.validation.FieldError::getField).thenComparing(error -> String.valueOf(error.getDefaultMessage())))
+            .sorted(java.util.Comparator
+                .comparing(org.springframework.validation.FieldError::getField)
+                .thenComparing(error -> String.valueOf(error.getDefaultMessage())))
             .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
 
-        ProblemDetail body = problem(HttpStatus.BAD_REQUEST, "Invalid data", "invalid-data", "One or more fields are invalid");
+        ProblemDetail body = problem(HttpStatus.BAD_REQUEST, "Invalid data", "invalid-data",
+            "One or more fields are invalid");
         body.setProperty("errors", errors);
 
         return handleExceptionInternal(exception, body, headers, status, request);
