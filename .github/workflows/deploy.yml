@@ -33,7 +33,7 @@ jobs:
             packages: read
             issues: write
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
                 with:
                     persist-credentials: false
             -   name: Validate version (no mutable main/latest/SHA aliases)
@@ -43,7 +43,7 @@ jobs:
                     [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
                         echo '::error::Supply an exact semantic version without v'; exit 1;
                     }
-            -   uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2
+            -   uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
                 with:
                     registry: ghcr.io
                     username: ${{ github.actor }}
