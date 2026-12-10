@@ -1,0 +1,12 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "bootstrap-sha": "1924ed3290574b70e8e58f7eaf0fd755c9927f4f",
+    "packages": {
+        ".": {
+            "release-type": "maven",
+            "skip-snapshot": true,
+            "include-v-in-tag": true,
+            "include-component-in-tag": false
+        }
+    }
+}

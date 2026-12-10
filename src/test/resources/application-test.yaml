@@ -1,0 +1,7 @@
+spring:
+    docker:
+        compose:
+            file: docker-compose.test.yml
+            lifecycle-management: start-and-stop
+            skip:
+                in-tests: false

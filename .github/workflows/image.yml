@@ -1,0 +1,24 @@
+name: Image
+
+on:
+    push:
+        branches: [main]
+        tags: ['v*']
+
+permissions:
+    contents: read
+
+concurrency:
+    group: image-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    image:
+        permissions: { contents: read, packages: write }
+        uses: ./.github/workflows/image-build.yml
+        with:
+            publish: ${{ github.event_name == 'push' }}
+            tags: |
+                type=sha,format=long
+                type=raw,value=main,enable=${{ github.ref == 'refs/heads/main' }}
+                type=semver,pattern={{version}}

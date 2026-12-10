@@ -1,0 +1,29 @@
+spring:
+    application:
+        name: bestioles
+    flyway:
+        table: migration
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        open-in-view: false
+        show-sql: true
+    mvc:
+        problemdetails:
+            enabled: true
+
+management:
+    endpoints:
+        web:
+            base-path: /
+            exposure:
+                include: health
+    endpoint:
+        health:
+            show-details: never
+
+bestioles:
+    shelter:
+        name: Shelter
+        max-capacity: 10
+        contact-email: contact@refuge-bestiole.fr

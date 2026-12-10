@@ -1,0 +1,33 @@
+name: CI
+on:
+    push: { branches: [main] }
+    pull_request:
+permissions:
+    contents: read
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+jobs:
+    ci:
+        permissions: { contents: read, checks: write, issues: write }
+        strategy:
+            fail-fast: false
+            matrix:
+                java: ['21', '25']
+        uses: ./.github/workflows/java-ci.yml
+        with:
+            java-version: ${{ matrix.java }}
+            artifact-path: target/bestioles-*.jar
+    image:
+        permissions: { contents: read, packages: write }
+        uses: ./.github/workflows/image-build.yml
+        with:
+            tags: type=sha,format=long
+    ci-gate:
+        if: always()
+        needs: [ci, image]
+        runs-on: ubuntu-latest
+        steps:
+            -   env:
+                    RESULTS: ${{ join(needs.*.result, ',') }}
+                run: test "$RESULTS" = success,success
