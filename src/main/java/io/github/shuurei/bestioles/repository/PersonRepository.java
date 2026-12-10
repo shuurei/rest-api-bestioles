@@ -17,7 +17,7 @@ public interface PersonRepository extends JpaRepository<Person, Integer>, Person
     List<Person> findOwnersOf(@Param("animal") Animal animal);
 
     List<Person> findByLastNameOrFirstName(String lastName, String firstName);
-    List<Person> findByAgeGreaterThanEqual(Integer minimumAge);
+    List<Person> findByAgeGreaterThanEqual(@Param("age") Integer minAge);
     List<FullName> findByIsActiveTrue();
 
     @Query("""

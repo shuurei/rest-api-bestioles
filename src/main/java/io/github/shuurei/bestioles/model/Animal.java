@@ -31,6 +31,21 @@ public class Animal {
     @JoinColumn(name = "species_id", nullable = false)
     private Species species;
 
+    public void update(String name, Sex sex, String color, Species species) {
+        this.name = name;
+        this.sex = sex;
+        this.color = color;
+        this.species = species;
+    }
+
+    public Sex getSex() {
+        return sex;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
     }

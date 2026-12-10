@@ -41,7 +41,11 @@ public class AdoptionService {
 
         LocalDate date = LocalDate.now(clock);
         String formattedDate = date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        notifier.send(person.getUsername(), String.format("Adoption of %s confirmed on %s", animal.getName(), formattedDate));
+
+        notifier.send(
+            person.getUsername(),
+            String.format("Adoption of %s confirmed on %s", animal.getName(), formattedDate)
+        );
 
         return date;
     }

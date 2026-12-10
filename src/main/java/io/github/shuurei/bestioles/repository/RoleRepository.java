@@ -7,5 +7,6 @@ import java.util.Optional;
 
 public interface RoleRepository extends JpaRepository<Role, Integer> {
     Optional<Role> findByLabel(String label);
+
     long deleteByLabel(String label);
 }

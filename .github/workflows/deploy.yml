@@ -1,0 +1,122 @@
+name: Deploy / rollback (TP disposable target)
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: 'Exact image version, without v (e.g. 0.0.2); previous version for rollback'
+                type: string
+                required: true
+            simulate-failure:
+                description: 'TP incident drill: force HEALTH=down'
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+    packages: read
+
+concurrency:
+    group: production
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        environment:
+            name: production
+            url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        permissions:
+            contents: read
+            packages: read
+            issues: write
+        steps:
+            -   uses: actions/checkout@v4
+                with:
+                    persist-credentials: false
+            -   name: Validate version (no mutable main/latest/SHA aliases)
+                env:
+                    TAG: ${{ inputs.tag }}
+                run: |
+                    [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || {
+                        echo '::error::Supply an exact semantic version without v'; exit 1;
+                    }
+            -   uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2
+                with:
+                    registry: ghcr.io
+                    username: ${{ github.actor }}
+                    password: ${{ secrets.GITHUB_TOKEN }}
+            -   name: Resolve version to immutable digest
+                env:
+                    TAG: ${{ inputs.tag }}
+                run: |
+                    IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+                    docker pull "$IMAGE:$TAG"
+                    DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG")
+                    echo "DEPLOY_IMAGE=$DIGEST" >> "$GITHUB_ENV"
+                    printf '### Deployment\n- Version: `%s`\n- Image: `%s`\n' "$TAG" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+            -   name: Deploy and prove health and exact version
+                env:
+                    TAG: ${{ inputs.tag }}
+                    SIMULATE_FAILURE: ${{ inputs.simulate-failure }}
+                run: |
+                    set -euo pipefail
+                    cleanup() {
+                        result=$?
+
+                        if (( result != 0 )); then
+                            docker logs app 2>&1 || true
+                            docker logs db 2>&1 || true
+                        fi
+
+                        docker rm -fv app db >/dev/null 2>&1 || true
+                        docker network rm deploy-net >/dev/null 2>&1 || true
+
+                        exit "$result"
+                    }
+
+                    trap cleanup EXIT
+
+                    HEALTH=up
+                    if [ "$SIMULATE_FAILURE" = true ]; then HEALTH=down; fi
+
+                    docker network create deploy-net
+                    docker run -d --name db --network deploy-net \
+                        -e POSTGRES_DB=bestioles -e POSTGRES_USER=bestioles \
+                        -e POSTGRES_PASSWORD=ci-only-password postgres:18-alpine
+
+                    for i in $(seq 1 60); do
+                        if docker exec db pg_isready -U bestioles -d bestioles >/dev/null 2>&1; then break; fi
+                        sleep 1
+                    done
+
+                    docker exec db pg_isready -U bestioles -d bestioles
+                    docker run -d --name app --network deploy-net -p 127.0.0.1:8080:8080 \
+                        -e SPRING_DOCKER_COMPOSE_ENABLED=false \
+                        -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/bestioles \
+                        -e SPRING_DATASOURCE_USERNAME=bestioles \
+                        -e SPRING_DATASOURCE_PASSWORD=ci-only-password \
+                        -e HEALTH="$HEALTH" "$DEPLOY_IMAGE"
+
+                    for i in $(seq 1 60); do
+                        if curl --max-time 3 -fsS http://localhost:8080/health >/dev/null 2>&1; then break; fi
+                        sleep 2
+                    done
+
+                    curl --max-time 5 -fsS http://localhost:8080/health | python3 -c 'import json,sys; assert json.load(sys.stdin)["status"] == "UP", "health KO"'
+                    RESPONSE=$(curl --max-time 5 -fsS http://localhost:8080/version)
+
+                    echo "$RESPONSE"
+                    echo "$RESPONSE" | python3 -c \
+                        'import json,sys; assert json.load(sys.stdin)["version"] == sys.argv[1], "version mismatch"' "$TAG"
+            -   name: Record successful deployment
+                env:
+                    GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    GH_REPO: ${{ github.repository }}
+                    TAG: ${{ inputs.tag }}
+                    RUN_NUMBER: ${{ github.run_number }}
+                    RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+                run: |
+                    gh issue create --title "Déploiement $TAG : OK" --body "Run #$RUN_NUMBER: $RUN_URL. Verified image: $DEPLOY_IMAGE. Disposable TP runner, not a persistent server."

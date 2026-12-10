@@ -15,6 +15,14 @@ public class Species {
     @Column(nullable = false, length = 200)
     private String latinName;
 
+    public Integer getId() {
+        return id;
+    }
+
+    public String getLatinName() {
+        return latinName;
+    }
+
     public String getCommonName() {
         return commonName;
     }

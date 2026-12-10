@@ -1,15 +1,15 @@
 bestioles:
-  shelter:
-    name: Shelter [DEV]
-    max-capacity: 27
+    shelter:
+        name: Shelter [DEV]
+        max-capacity: 27
 
 logging:
-  level:
-    io.github.shuurei: DEBUG
+    level:
+        io.github.shuurei: DEBUG
 
 management:
-  endpoints:
-    web:
-      base-path: "/status"
-      exposure:
-        include: health,beans
+    endpoints:
+        web:
+            base-path: "/status"
+            exposure:
+                include: health,beans

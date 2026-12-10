@@ -20,8 +20,8 @@ public interface AnimalRepository extends JpaRepository<Animal, Integer> {
 
     Slice<Animal> findBySpeciesCommonName(String commonName, Pageable pageable);
 
-    List<Animal> findBySpecies(Species species);
     List<Animal> findBySpeciesCommonName(String commonName);
+    List<Animal> findBySpecies(Species species);
     List<Animal> findByColorIn(Collection<String> colors);
 
     long countBySex(Sex sex);

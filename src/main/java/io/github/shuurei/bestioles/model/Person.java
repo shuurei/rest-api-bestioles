@@ -1,5 +1,6 @@
 package io.github.shuurei.bestioles.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -23,11 +24,34 @@ public class Person {
     @Column(nullable = false, length = 50, unique = true)
     private String username;
 
+    @JsonIgnore
     @Column(nullable = false, length = 100)
     private String password;
 
     @Column(nullable = false)
     private boolean isActive;
+
+    public void update(String firstName, String lastName, Integer age) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
 
     public Set<Animal> getAnimals() {
         return animals;
