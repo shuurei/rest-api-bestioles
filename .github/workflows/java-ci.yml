@@ -55,7 +55,7 @@ jobs:
             -   name: Build and verify (Java 21 bytecode on both JDKs)
                 run: bash mvnw -B -ntp -Djava.version=21 verify
             -   name: Publish test report
-                uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525
+                uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13
                 if: >-
                     always() && (github.event_name != 'pull_request' ||
                     github.event.pull_request.head.repo.full_name == github.repository)
